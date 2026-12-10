@@ -4,7 +4,8 @@ export const movies: Movie[] = [
   {
     id: 1,
     title: "인터스텔라",
-    posterURL: "https://placehold.co/400x600/0f172a/e2e8f0?text=Interstellar",
+    posterURL: "/poster/interstella.webp",
+    stealcutURL: "/stealcut/s_interstella.webp",
     releaseYear: 2014,
     runtime: 169,
     genre: "SF",
@@ -75,8 +76,9 @@ export const movies: Movie[] = [
   },
   {
     id: 2,
-    title: "너의 이름은.",
-    posterURL: "https://placehold.co/400x600/1e1b4b/e0e7ff?text=Your+Name",
+    title: "너의 이름은",
+    posterURL: "/poster/yourname.webp",
+    stealcutURL: "/stealcut/s_yourname.webp",
     releaseYear: 2016,
     runtime: 106,
     genre: "애니메이션",
@@ -125,7 +127,8 @@ export const movies: Movie[] = [
   {
     id: 3,
     title: "타이타닉",
-    posterURL: "https://placehold.co/400x600/172554/dbeafe?text=Titanic",
+    posterURL: "/poster/titanic.webp",
+    stealcutURL: "/stealcut/s_titanic.webp",
     releaseYear: 1997,
     runtime: 194,
     genre: "로맨스",
@@ -174,7 +177,8 @@ export const movies: Movie[] = [
   {
     id: 4,
     title: "인셉션",
-    posterURL: "https://placehold.co/400x600/18181b/f4f4f5?text=Inception",
+    posterURL: "/poster/inception.webp",
+    stealcutURL: "/stealcut/s_inception.webp",
     releaseYear: 2010,
     runtime: 148,
     genre: "액션",

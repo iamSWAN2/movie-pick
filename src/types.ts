@@ -13,6 +13,7 @@ export type Movie = {
   id: number;
   title: string;
   posterURL: string;
+  stealcutURL: string;
   releaseYear: number;
   runtime: number;
   genre: Genre;

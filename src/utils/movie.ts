@@ -14,12 +14,12 @@ export function getAvgRating(reviews: Review[]): number {
 export function getAgeRating(ageRating: AgeRating): string {
   switch (ageRating) {
     case "12세":
-      return "bg-blue-400 text-white";
+      return "bg-orange-300 text-white";
     case "15세":
-      return "bg-green-400 text-white";
+      return "bg-blue-300 text-white";
     case "성인":
-      return "bg-red-400 text-white";
+      return "bg-red-500 text-white";
     case "전체":
-      return "bg-yellow-400 text-white";
+      return "bg-green-400 text-white";
   }
 }

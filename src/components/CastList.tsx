@@ -1,23 +1,20 @@
-import { movies } from "../data/movies";
+import type { CastMember } from "../types";
 
-function CastList() {
-  const cast = movies[0].cast;
+type Props = {
+  cast: CastMember[];
+};
+
+function CastList({ cast }: Props) {
   return (
     <section>
       <h2>출연진</h2>
-      <div className="flex justify-between">
-        <article>
-          <h3>{cast[0].name}</h3>
-          <p>{cast[0].role}</p>
-        </article>
-        <article>
-          <h3>{cast[1].name}</h3>
-          <p>{cast[1].role}</p>
-        </article>
-        <article>
-          <h3>{cast[2].name}</h3>
-          <p>{cast[2].role}</p>
-        </article>
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+        {cast.map((member) => (
+          <article key={member.id}>
+            <h3>{member.name}</h3>
+            <p>{member.role}</p>
+          </article>
+        ))}
       </div>
     </section>
   );
