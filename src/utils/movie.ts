@@ -23,3 +23,9 @@ export function getAgeRating(ageRating: AgeRating): string {
       return "bg-green-400 text-white";
   }
 }
+
+export function getStars(rating: number): string {
+  const num = Math.round(rating);
+
+  return `${"★".repeat(num)}${"☆".repeat(5 - num)}`;
+}

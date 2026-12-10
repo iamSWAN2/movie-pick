@@ -1,5 +1,6 @@
 import type { Review } from "../types";
 import { getAvgRating } from "../utils/movie";
+import { getStars } from "../utils/movie";
 
 type Props = {
   reviews: Review[];
@@ -16,7 +17,7 @@ function ReviewList({ reviews }: Props) {
         {reviews.map((review) => (
           <article className="grid" key={review.id}>
             <ul className="h-full flex flex-col justify-between rounded-2xl p-4 min-h-44 bg-amber-50">
-              <li>{review.rating}</li>
+              <li className="text-yellow-500">{getStars(review.rating)}</li>
               <li className="flex-1">{review.comment}</li>
               <li>{review.author}</li>
             </ul>
