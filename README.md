@@ -1,32 +1,44 @@
-# React + TypeScript + Vite
+# 🎬 MOVIE PICK
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Vite + React + TypeScript + Tailwind CSS로 구현하는 영화 소개 웹 애플리케이션입니다.
 
-Currently, two official plugins are available:
+## 실행 방법
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+로컬 JSON API 서버와 프론트엔드 개발 서버를 각각 터미널 2개에서 실행합니다.
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+### 1. API 서버 실행 (`server` 폴더)
+```bash
+cd server
+uv run python -m http.server 8000
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+### 2. 프론트엔드 개발 서버 실행 (프로젝트 루트)
+```bash
+npm install
+npm run dev
+```
+
+- API 데이터 확인: `http://localhost:8000/api/movies.json`
+- 앱 접속 (Vite 프록시 적용): `http://localhost:5173`
+
+## 기술 스택
+- **Frontend**: React 19, TypeScript, Vite, Tailwind CSS v4
+- **Local Mock Server**: Python `http.server` (`server/api/movies.json`)
+
+## 주요 폴더 구조
+```text
+movie-pick/
+├── server/
+│   └── api/
+│       └── movies.json        # 영화 4편 JSON 데이터
+├── public/
+│   ├── poster/                # 영화 포스터 이미지
+│   └── stealcut/              # 추천 영화 스틸컷 이미지
+├── src/
+│   ├── components/            # UI 컴포넌트 (Header, MovieInfo, Synopsis, CastList, ReviewList, RecommendedMovies, MovieCard 등)
+│   ├── utils/
+│   │   └── movie.ts           # 상영 시간, 평균 평점, 관람 등급 배지, 별점 변환 함수
+│   ├── types.ts               # 도메인 및 상태 타입 정의
+│   └── App.tsx                # 서버 데이터 fetch 및 컴포넌트 조립
+└── vite.config.ts             # /api -> localhost:8000 프록시 설정
+```
