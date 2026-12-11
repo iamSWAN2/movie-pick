@@ -7,7 +7,7 @@ export function getRunTime(runtime: number): string {
 export function getAvgRating(reviews: Review[]): number {
   let sum = 0;
   if (reviews.length === 0) return 0;
-  for (const rate of reviews) sum += rate.rating;
+  for (const review of reviews) sum += review.rating;
   return Number((sum / reviews.length).toFixed(1));
 }
 

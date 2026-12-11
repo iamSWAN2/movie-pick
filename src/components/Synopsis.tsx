@@ -1,11 +1,13 @@
-import { movies } from "../data/movies";
+// 부모(App)에서 줄거리 문자열(synopsis)만 Props로 전달받아 표시
+type Props = {
+  synopsis: string;
+};
 
-function Synopsis() {
-  const sysnobsis = movies[0].synopsis;
+function Synopsis({ synopsis }: Props) {
   return (
     <section>
       <h2>줄거리</h2>
-      <p>{sysnobsis}</p>
+      <p>{synopsis}</p>
     </section>
   );
 }
