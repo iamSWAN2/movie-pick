@@ -39,3 +39,12 @@ export type Review = {
   comment: string;
   date: string;
 };
+
+// 2차 미션 추가 타입: 서버 로딩 상태, 화면 전환 모드, 리뷰 작성 폼 입력값
+export type LoadStatus = "loading" | "success" | "error";
+export type ViewMode = "list" | "detail";
+export type ReviewInput = {
+  author: string;
+  rating: number;
+  comment: string;
+};
